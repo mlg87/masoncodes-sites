@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-server/
+.DS_Store
+# Responsive images and favicons, rebuilt from each site's source artwork before dev, test, and build.
+sites/*/src/assets/generated/
+sites/*/public/og.png
+sites/*/public/favicon-32.png
+sites/*/public/favicon-192.png
+sites/*/public/apple-touch-icon.png
+sites/*/.lighthouseci/

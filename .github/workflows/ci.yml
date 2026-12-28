@@ -1,0 +1,43 @@
+# The single job `ci` is the required status check for `main` (#2).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # Superseded PR runs are cancelled; every push to main still gets its own green/red result.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      # Vite and Vitest need Node >= 22.12.
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+
+      - uses: pnpm/action-setup@v6
+        with:
+          cache: true
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+
+      # Each site's build reads its product's latest release and fails when that lookup does; the
+      # token lifts the lookups off the runner IP's unauthenticated rate limit. Each build ends with
+      # the size budget check.
+      - run: pnpm build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
