@@ -26,10 +26,11 @@
   text-align: left;
 }
 
+/* Full ink, not reduced opacity: the caption is small mono text and Lighthouse's color-contrast
+   audit (#23) fails it at 0.85 on the blue background. */
 .caption {
   font-family: var(--mono);
   font-size: 0.8rem;
-  opacity: 0.85;
 }
 
 .panel {
