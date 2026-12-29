@@ -1,0 +1,204 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  <name>.masoncod.es: every site in one private S3 bucket behind one CloudFront distribution on the Free flat-rate
+  plan (#4). Deploy with infra/deploy.sh; see docs/hosting.md.
+
+Parameters:
+  DomainName:
+    Type: String
+    Default: masoncod.es
+  # Requested by deploy.sh, not created here: DNS is on Netlify, so CloudFormation can't add the validation record and
+  # would wait on it forever.
+  CertificateArn:
+    Type: String
+    Description: An issued us-east-1 certificate for *.DomainName.
+
+Resources:
+  SiteBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub ${AWS::StackName}-${AWS::AccountId}
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  # No s3:ListBucket, so S3 answers a missing object with 403, which the distribution turns into /404.html.
+  SiteBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref SiteBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: AllowCloudFrontRead
+            Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub ${SiteBucket.Arn}/*
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Distribution}
+
+  OriginAccessControl:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub ${AWS::StackName}-bucket
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  # The rewritten URI is also the cache key, which keeps one site's pages from answering for another's even though the
+  # cache policy ignores the Host header. The label is checked because it becomes part of the S3 key.
+  SiteRouter:
+    Type: AWS::CloudFront::Function
+    Properties:
+      Name: !Sub ${AWS::StackName}-router
+      AutoPublish: true
+      FunctionConfig:
+        Comment: Maps <name>.domain to the bucket's <name>/ prefix
+        Runtime: cloudfront-js-2.0
+      FunctionCode: |
+        function handler(event) {
+          var request = event.request;
+          var host = request.headers.host;
+          var label = host ? host.value.split('.')[0].toLowerCase() : '';
+          if (!/^[a-z0-9-]+$/.test(label)) {
+            return { statusCode: 404, statusDescription: 'Not Found' };
+          }
+          var uri = request.uri;
+          if (uri.endsWith('/')) {
+            uri += 'index.html';
+          }
+          request.uri = '/' + label + uri;
+          return request;
+        }
+
+  # The Free plan requires a web ACL; static sites need no rules in it.
+  WebAcl:
+    Type: AWS::WAFv2::WebACL
+    Properties:
+      Name: !Ref AWS::StackName
+      Scope: CLOUDFRONT
+      DefaultAction:
+        Allow: {}
+      Rules: []
+      VisibilityConfig:
+        SampledRequestsEnabled: false
+        CloudWatchMetricsEnabled: false
+        MetricName: !Ref AWS::StackName
+
+  # The Free plan allows only managed cache and response-headers policies, so both IDs below are AWS-managed:
+  # Managed-CachingOptimized and Managed-SecurityHeadersPolicy.
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Comment: !Sub "*.${DomainName}"
+        Enabled: true
+        Aliases:
+          - !Sub "*.${DomainName}"
+        ViewerCertificate:
+          AcmCertificateArn: !Ref CertificateArn
+          SslSupportMethod: sni-only
+          MinimumProtocolVersion: TLSv1.2_2021
+        HttpVersion: http2and3
+        IPV6Enabled: true
+        WebACLId: !GetAtt WebAcl.Arn
+        Origins:
+          - Id: site-bucket
+            DomainName: !GetAtt SiteBucket.RegionalDomainName
+            OriginAccessControlId: !GetAtt OriginAccessControl.Id
+            S3OriginConfig:
+              OriginAccessIdentity: ""
+        DefaultCacheBehavior:
+          TargetOriginId: site-bucket
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD]
+          CachedMethods: [GET, HEAD]
+          Compress: true
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+          ResponseHeadersPolicyId: 67f7725c-6f97-4210-82d7-5512b31e9d03
+          FunctionAssociations:
+            - EventType: viewer-request
+              FunctionARN: !GetAtt SiteRouter.FunctionARN
+        # Viewer-request functions don't run for error pages, so this is the bucket's own /404.html, not a site's.
+        CustomErrorResponses:
+          - ErrorCode: 403
+            ResponseCode: 404
+            ResponsePagePath: /404.html
+            ErrorCachingMinTTL: 60
+          - ErrorCode: 404
+            ResponseCode: 404
+            ResponsePagePath: /404.html
+            ErrorCachingMinTTL: 60
+
+  # Referencing both resources makes CloudFormation create the subscription last and delete it first.
+  Plan:
+    Type: AWS::PricingPlanManager::Subscription
+    Properties:
+      PlanFamily: CloudFront
+      PlanTier: FREE
+      UsageLevel: DEFAULT
+      ResourceArns:
+        - !Sub arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Distribution}
+        - !GetAtt WebAcl.Arn
+
+  # GitHub Actions publishes through OIDC, so no AWS keys are stored in GitHub. Only a job in one of these
+  # repositories' `site` environment, which deploys from main alone, can assume this role. Repositories that issue
+  # immutable OIDC subjects add the owner's and repository's IDs to their names, so a later repository with the same
+  # name can't match (`gh api repos/<owner>/<repo>/actions/oidc/customization/sub`). The OIDC provider is one per
+  # account, so deploy.sh creates it rather than any one stack owning it.
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub ${AWS::StackName}-deploy
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub:
+                  - repo:mlg87@10038207/masoncodes-sites@1515841031:environment:site
+                  - repo:mlg87@10038207/unmark@1440804257:environment:site
+                  - repo:mlg87@10038207/lapcat@1399927465:environment:site
+                  - repo:mlg87/lcj:environment:site
+                  - repo:mlg87@10038207/spitter@1319571742:environment:site
+                  - repo:mlg87@10038207/abacus@1426517796:environment:site
+                  - repo:mlg87/pr-reviewer-slack-notify-action:environment:site
+      Policies:
+        - PolicyName: publish-sites
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: s3:ListBucket
+                Resource: !GetAtt SiteBucket.Arn
+              - Effect: Allow
+                Action:
+                  - s3:PutObject
+                  - s3:DeleteObject
+                Resource: !Sub ${SiteBucket.Arn}/*
+              - Effect: Allow
+                Action:
+                  - cloudfront:CreateInvalidation
+                  - cloudfront:GetInvalidation
+                Resource: !Sub arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Distribution}
+
+Outputs:
+  BucketName:
+    Value: !Ref SiteBucket
+  DistributionId:
+    Value: !Ref Distribution
+  DistributionDomainName:
+    Value: !GetAtt Distribution.DomainName
+  DeployRoleArn:
+    Value: !GetAtt DeployRole.Arn

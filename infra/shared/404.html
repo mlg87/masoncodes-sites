@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        display: grid;
+        place-content: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 0 24px;
+        font: 16px/1.5 system-ui, sans-serif;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Page not found</h1>
+      <p>There is nothing at this address.</p>
+    </main>
+    <script>
+      // CloudFront has one error page for every site, so this one swaps in the site's own (#4). The relative
+      // request goes through the router, which reads it from the requesting site's prefix.
+      const fallback = document.querySelector("main");
+      fallback.hidden = true;
+      fetch("/404.html")
+        .then((response) => (response.ok ? response.text() : null))
+        .catch(() => null)
+        .then((page) => {
+          if (page) {
+            document.open();
+            document.write(page);
+            document.close();
+          } else {
+            fallback.hidden = false;
+          }
+        });
+    </script>
+  </body>
+</html>
