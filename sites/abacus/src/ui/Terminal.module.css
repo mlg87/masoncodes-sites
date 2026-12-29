@@ -1,0 +1,110 @@
+.terminal {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 62rem;
+  margin-inline: auto;
+  border-radius: var(--patch-radius);
+  background: var(--screen);
+  color: var(--screen-ink);
+  box-shadow: 8px 8px 0 rgb(0 0 0 / 0.35);
+  font-family: var(--mono);
+  font-size: clamp(0.8rem, 1.1vw, 0.95rem);
+  line-height: 1.6;
+  text-align: left;
+  overflow: hidden;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  padding: 0.6rem 1rem;
+  background: var(--screen-bar);
+  border-bottom: 1px solid var(--screen-line);
+}
+
+.word {
+  color: var(--magenta);
+  font-weight: 800;
+}
+
+.muted {
+  color: var(--screen-muted);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.6rem;
+  margin-left: auto;
+}
+
+.tab {
+  color: var(--screen-muted);
+}
+
+.active {
+  padding: 0 0.3rem;
+  border-radius: 3px;
+  background: var(--magenta);
+  color: var(--night);
+  font-weight: 800;
+}
+
+/* Scrolls inside the window, so a long line never widens the page. */
+.body {
+  min-height: 14rem;
+  padding: 1rem;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.row {
+  white-space: pre;
+}
+
+.id {
+  color: var(--screen-id);
+}
+
+.prio {
+  color: var(--screen-muted);
+}
+
+.ready {
+  color: var(--cyan);
+}
+
+.blocked {
+  color: var(--screen-blocked);
+}
+
+.running {
+  color: var(--screen-running);
+}
+
+.done {
+  color: var(--screen-done);
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+  padding: 0.5rem 1rem;
+  border-top: 1px solid var(--screen-line);
+  background: var(--screen-bar);
+  color: var(--screen-muted);
+}
+
+.key b {
+  color: var(--screen-ink);
+}
+
+.keyActive b {
+  padding: 0 0.25rem;
+  border-radius: 3px;
+  background: var(--cyan);
+  color: var(--night);
+}

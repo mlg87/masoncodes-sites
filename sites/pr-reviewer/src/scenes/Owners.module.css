@@ -1,0 +1,82 @@
+.owners {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.copy h2 {
+  margin: 0 0 1.25rem;
+}
+
+.copy p {
+  margin: 0 0 1rem;
+}
+
+.panel {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.file {
+  margin: 0;
+  padding: 1.25rem;
+  overflow-x: auto;
+  border-radius: var(--panel-radius);
+  background: var(--night-2);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  white-space: pre;
+}
+
+.pr {
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--panel-radius);
+  background: var(--paper);
+  color: var(--night);
+}
+
+.pr h3 {
+  margin: 0 0 0.9rem;
+  font-size: 1.1rem;
+}
+
+.label {
+  margin: 0 0 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+
+.reviewers {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 700;
+}
+
+.reviewers li {
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  background: var(--blue);
+  color: var(--paper);
+  transition: opacity 200ms ease;
+}
+
+.reviewers li:not([data-shown]) {
+  opacity: 0.2;
+}
+
+.skipped {
+  margin: 0.8rem 0 0;
+  font-size: 0.9rem;
+}
+
+@media (min-width: 900px) {
+  .owners {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+}

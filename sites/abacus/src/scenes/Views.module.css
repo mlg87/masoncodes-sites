@@ -1,0 +1,94 @@
+.views {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+  max-width: 76rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 900px) {
+  .views {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+    gap: 3rem;
+  }
+}
+
+.copy p {
+  max-width: 44ch;
+}
+
+/* Pinned mode shows one window; static mode shows all three. Each is hidden until its mode is set. */
+.visual {
+  display: none;
+}
+
+:global(html[data-motion="pinned"]) .visual {
+  display: block;
+}
+
+.stacked {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+:global(html[data-motion="pinned"]) .stacked {
+  display: none;
+}
+
+.graph {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  white-space: normal;
+}
+
+@media (min-width: 600px) {
+  .graph {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.card {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--screen-line);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.id {
+  color: var(--screen-id);
+}
+
+.agents {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: auto auto auto auto auto auto minmax(0, 1fr);
+  gap: 0 2ch;
+  white-space: nowrap;
+}
+
+.head {
+  color: var(--screen-muted);
+}
+
+@media (max-width: 599px) {
+  .wide {
+    display: none;
+  }
+
+  .row {
+    grid-template-columns: auto auto auto auto minmax(0, 1fr);
+  }
+}

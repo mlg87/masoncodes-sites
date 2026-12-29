@@ -1,0 +1,87 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  width: 100%;
+}
+
+.copy {
+  display: grid;
+  gap: 1rem;
+}
+
+.copy p {
+  margin: 0;
+}
+
+.stage {
+  display: grid;
+  gap: 1rem;
+}
+
+.lane {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.label {
+  font-weight: 800;
+}
+
+.wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 2.5rem;
+}
+
+.wave span {
+  flex: 1;
+  min-height: 4px;
+  border-radius: 2px;
+  background: var(--paper);
+}
+
+/* The meters move only for readers who allow motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .wave span {
+    animation: meter 1.2s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes meter {
+  to {
+    transform: scaleY(0.4);
+  }
+}
+
+.transcript {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 1rem 0 0;
+  border-top: 2px solid currentColor;
+  list-style: none;
+  font-weight: 600;
+}
+
+.who {
+  display: block;
+  font: 700 0.8125rem / 1.2 var(--mono);
+  opacity: 0.75;
+}
+
+.caption {
+  margin: 0;
+  font-size: 0.875rem;
+  opacity: 0.75;
+}
+
+@media (max-width: 899px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

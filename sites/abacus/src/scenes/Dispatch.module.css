@@ -1,0 +1,63 @@
+.dispatch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+  max-width: 76rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 900px) {
+  .dispatch {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+    gap: 3rem;
+  }
+}
+
+.copy p {
+  max-width: 46ch;
+}
+
+.modes {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.modes div {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+}
+
+.modes dt {
+  font-weight: 800;
+}
+
+.modes dd {
+  margin: 0;
+}
+
+.visual {
+  min-width: 0;
+}
+
+.row {
+  white-space: pre;
+}
+
+.id {
+  color: var(--screen-id);
+}
+
+.muted {
+  color: var(--screen-muted);
+}
+
+.running {
+  color: var(--screen-running);
+}
+
+.done {
+  color: var(--screen-done);
+}

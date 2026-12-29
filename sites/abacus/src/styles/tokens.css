@@ -1,0 +1,84 @@
+/* Monospace throughout, on the mark's night background, with the mark's gradient stops as the
+   sheet colors (theme.rs in mlg87/abacus). */
+:root {
+  --night: #0b0a10;
+  --coral: #fd5a6f;
+  --magenta: #ff4ff0;
+  --violet: #af80fd;
+  --cyan: #00e5ff;
+  --paper: #f4f1ff;
+
+  /* The terminal windows: a darker panel with its own bar and text colors. */
+  --screen: #14121c;
+  --screen-bar: #1d1a28;
+  --screen-line: #2e2a3d;
+  --screen-ink: #ebe7f7;
+  --screen-muted: #9c97b0;
+  --screen-id: #c9aeff;
+  --screen-running: #ffd166;
+  --screen-done: #7cffb2;
+  --screen-blocked: #ff8a98;
+
+  --page-bg: var(--night);
+  --page-ink: var(--paper);
+
+  --display: "JetBrains Mono Variable", ui-monospace, monospace;
+  --body: "JetBrains Mono Variable", ui-monospace, monospace;
+  --mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --h1-size: clamp(2rem, 5.2vw, 5rem);
+  --h1-weight: 800;
+  --h1-leading: 1.05;
+  --h2-size: clamp(1.75rem, 3.6vw, 3.5rem);
+  --h2-weight: 800;
+  --h2-leading: 1.1;
+  --body-size: clamp(0.95rem, 1.1vw, 1.15rem);
+  --body-leading: 1.6;
+
+  /* The kit's header, footer, buttons, and copy pill. */
+  --header-bg: var(--night);
+  --header-ink: var(--paper);
+  --footer-bg: var(--night);
+  --footer-ink: var(--paper);
+  --button-primary-bg: linear-gradient(
+    90deg,
+    var(--coral),
+    var(--magenta),
+    var(--violet),
+    var(--cyan)
+  );
+  --button-primary-ink: var(--night);
+  --button-solid-bg: var(--paper);
+  --button-solid-ink: var(--night);
+  --pill-bg: var(--screen);
+  --pill-ink: var(--screen-ink);
+  --pill-shadow: 4px 4px 0 rgb(0 0 0 / 0.35);
+
+  --patch-radius: 18px;
+}
+
+/* Text color follows the block; each pair holds at least 6:1. */
+[data-block="night"] {
+  --block: var(--night);
+  --ink: var(--paper);
+}
+
+[data-block="violet"] {
+  --block: var(--violet);
+  --ink: var(--night);
+}
+
+[data-block="magenta"] {
+  --block: var(--magenta);
+  --ink: var(--night);
+}
+
+[data-block="cyan"] {
+  --block: var(--cyan);
+  --ink: var(--night);
+}
+
+[data-block="coral"] {
+  --block: var(--coral);
+  --ink: var(--night);
+}
