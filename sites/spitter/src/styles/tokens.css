@@ -1,0 +1,64 @@
+/* The icon's navy and paper, its pink waveform, and the menu bar colors from the README. Dark
+   sheets carry paper type and light sheets carry navy type; every pair holds at least 4.5:1. */
+:root {
+  --navy: #151a2e;
+  --ink-navy: #0c0d16;
+  --slate: #232941;
+  --paper: #f4f5f8;
+  --pink: #f07e9c;
+  --page-bg: #07080e;
+
+  --page-ink: var(--paper);
+
+  --display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --body: "Inter Variable", system-ui, sans-serif;
+  --mono: "Geist Mono Variable", ui-monospace, monospace;
+
+  --h1-size: clamp(2.5rem, 6.4vw, 6.5rem);
+  --h1-weight: 600;
+  --h1-leading: 0.98;
+  --h2-size: clamp(2.25rem, 4.4vw, 4.25rem);
+  --h2-weight: 600;
+  --h2-leading: 1.02;
+  --body-size: clamp(1.0625rem, 1.15vw, 1.25rem);
+  --body-leading: 1.55;
+
+  /* The kit's header, footer, buttons, and copy pill. */
+  --header-bg: var(--navy);
+  --header-ink: var(--paper);
+  --footer-bg: var(--ink-navy);
+  --footer-ink: var(--paper);
+  --button-primary-bg: var(--pink);
+  --button-primary-ink: var(--ink-navy);
+  --button-solid-bg: var(--paper);
+  --button-solid-ink: var(--ink-navy);
+  --button-radius: 10px;
+  --pill-bg: var(--ink-navy);
+  --pill-ink: var(--paper);
+  --pill-radius: 10px;
+  --pill-shadow: none;
+  --keycap-bg: var(--paper);
+  --keycap-ink: var(--ink-navy);
+
+  --patch-radius: 14px;
+}
+
+[data-block="navy"] {
+  --block: var(--navy);
+  --ink: var(--paper);
+}
+
+[data-block="paper"] {
+  --block: var(--paper);
+  --ink: var(--ink-navy);
+}
+
+[data-block="slate"] {
+  --block: var(--slate);
+  --ink: var(--paper);
+}
+
+[data-block="pink"] {
+  --block: var(--pink);
+  --ink: var(--ink-navy);
+}

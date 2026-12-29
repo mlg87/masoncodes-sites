@@ -1,0 +1,118 @@
+.install {
+  background: var(--block);
+  color: var(--ink);
+  padding: clamp(4rem, 9vh, 6rem) clamp(1.25rem, 5vw, 4rem) 3rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  justify-items: start;
+}
+
+/* The grid column is only as wide as the viewport, so long lines wrap rather than push the page
+   past it at 390px (#17). */
+.install > * {
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* The kit button keeps its label on one line, which overflowed the 390px column (#17). */
+.install > a {
+  white-space: normal;
+  text-align: center;
+  justify-self: start;
+}
+
+.install h2 {
+  font-family: var(--display);
+  font-size: var(--h2-size);
+  font-weight: var(--h2-weight);
+  line-height: var(--h2-leading);
+  margin: 0;
+}
+
+.install h3 {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 1rem 0 0;
+}
+
+.lede {
+  font-size: var(--body-size);
+  line-height: var(--body-leading);
+  margin: 0;
+  max-width: 44rem;
+}
+
+.table {
+  width: 100%;
+  max-width: 56rem;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.75rem 0.75rem 0.75rem 0;
+  border-bottom: 1px solid rgb(12 13 22 / 0.2);
+}
+
+.table thead th {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+/* Three columns of prose cannot fit in a 390px phone, so each row stacks and the cell labels
+   stand in for the hidden header (#17). */
+@media (max-width: 600px) {
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table,
+  .table tbody,
+  .table tr,
+  .table th,
+  .table td {
+    display: block;
+    width: 100%;
+  }
+
+  .table td {
+    padding: 0.125rem 0;
+    border-bottom: 0;
+  }
+
+  .table td::before {
+    content: attr(data-label) ": ";
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    opacity: 0.7;
+  }
+
+  .table tr {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgb(12 13 22 / 0.2);
+  }
+}
+
+.note {
+  margin: 0;
+  max-width: 44rem;
+  font-size: 1rem;
+  line-height: var(--body-leading);
+}
+
+.requirements {
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+  margin: 0;
+}

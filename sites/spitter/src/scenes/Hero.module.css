@@ -1,0 +1,132 @@
+.hero {
+  background: var(--block);
+  color: var(--ink);
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  padding: clamp(6rem, 12vh, 8rem) clamp(1.25rem, 5vw, 4rem) 3rem;
+}
+
+.copy {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 44rem;
+}
+
+.copy h1 {
+  font-family: var(--display);
+  font-size: var(--h1-size);
+  font-weight: var(--h1-weight);
+  line-height: var(--h1-leading);
+  margin: 0;
+}
+
+.lede {
+  font-size: var(--body-size);
+  line-height: var(--body-leading);
+  margin: 0;
+  max-width: 36rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  align-items: center;
+}
+
+/* A plain text link only: the scoped class keeps this off the Button, whose ink must stay
+   ink-navy on pink for contrast (#17). */
+.textLink {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+.stage {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+
+.key {
+  all: unset;
+  cursor: pointer;
+  border-radius: 14px;
+  outline-offset: 4px;
+  user-select: none;
+  touch-action: none;
+}
+
+.key:focus-visible {
+  outline: 3px solid var(--pink);
+}
+
+.wave {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 60px;
+}
+
+.wave span {
+  width: 8px;
+  height: calc(var(--h) * 1px);
+  border-radius: 4px;
+  background: var(--pink);
+  transform-origin: center;
+}
+
+[data-held="true"] .wave span {
+  animation: bar 0.55s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.08s);
+}
+
+@keyframes bar {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1.35);
+  }
+}
+
+.field {
+  width: min(100%, 36rem);
+  min-height: 7.5rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 14px;
+  background: var(--ink-navy);
+  color: var(--paper);
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+}
+
+.text {
+  font-family: var(--body);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  margin: 0;
+  min-height: 1.5em;
+}
+
+.note {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  margin: 0;
+  color: var(--paper);
+  min-height: 1.2em;
+}
+
+.install {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+
+.requirements {
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+  margin: 0;
+}
