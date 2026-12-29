@@ -1,0 +1,48 @@
+.track {
+  position: relative;
+  display: inline-block;
+  height: 0.55em;
+  border-radius: 999px;
+  background: var(--track);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--level);
+}
+
+.tick {
+  position: absolute;
+  top: -35%;
+  bottom: -35%;
+  width: 3px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--panel-ink);
+}
+
+/* Menu bar, Usage Grid: green, yellow, red. */
+.menu[data-level="blue"] {
+  --level: var(--green);
+}
+
+/* Remaining Capacity: neutral until it needs attention. */
+.capacity[data-level="blue"] {
+  --level: #d8d8de;
+}
+
+/* Dropdown: blue, amber, red. */
+.panel[data-level="blue"],
+.share {
+  --level: var(--blue);
+}
+
+.track[data-level="amber"] {
+  --level: var(--amber);
+}
+
+.track[data-level="red"] {
+  --level: var(--red);
+}
