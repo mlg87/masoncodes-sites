@@ -1,4 +1,5 @@
 import { MenuBar } from "../ui/MenuBar.tsx";
+import { useProgress } from "../useProgress.ts";
 import styles from "./Notices.module.css";
 
 // The README's detection order: a meeting app or browser takes the mic, LapCat asks, then records.
