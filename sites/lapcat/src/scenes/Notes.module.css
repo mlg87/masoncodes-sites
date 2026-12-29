@@ -53,7 +53,8 @@
   background: var(--paper);
   color: var(--ink-deep);
   font-weight: 700;
-  opacity: 0.55;
+  /* 0.75 keeps inactive notes readable under the color-contrast gate (#11). */
+  opacity: 0.75;
   transition: opacity 0.3s ease;
 }
 
