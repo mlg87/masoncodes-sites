@@ -1,0 +1,120 @@
+# Publishes sites to <name>.masoncod.es (#5): on a push to main here, by hand, and from a product repository through
+# workflow_call after its release, so the page names the new version. See docs/hosting.md.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      site:
+        description: Folder under sites/ to publish
+        required: true
+        type: string
+  workflow_call:
+    inputs:
+      site:
+        description: Folder under sites/ to publish
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  # Outputs of the masoncodes-sites stack. Not repository variables: a called workflow reads the caller's
+  # variables, and none of these is a secret.
+  SITES_BUCKET: masoncodes-sites-913666147211
+  SITES_DISTRIBUTION_ID: E1DNCWUN7TGFHC
+  DEPLOY_ROLE: arn:aws:iam::913666147211:role/masoncodes-sites-deploy
+
+jobs:
+  select:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      sites: ${{ steps.select.outputs.sites }}
+    steps:
+      # Named explicitly: in a called workflow the default is the caller's repository.
+      - uses: actions/checkout@v7
+        with:
+          repository: mlg87/masoncodes-sites
+          ref: ${{ github.repository == 'mlg87/masoncodes-sites' && github.sha || 'main' }}
+          fetch-depth: 0
+
+      - id: select
+        shell: bash
+        env:
+          SITE: ${{ inputs.site }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [[ -n $SITE ]]; then
+            if [[ ! -f sites/$SITE/package.json ]]; then
+              echo "::error::sites/$SITE does not exist"
+              exit 1
+            fi
+            candidates=$SITE
+          else
+            files=$(git diff --name-only "$BEFORE" HEAD)
+            # These can change every site's build or how it is published.
+            if grep -qE '^(packages/|infra/|\.github/workflows/deploy\.yml$|(package\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml|tsconfig\.base\.json|\.node-version)$)' <<<"$files"; then
+              candidates=$(ls sites)
+            else
+              candidates=$(sed -n 's|^sites/\([^/]*\)/.*|\1|p' <<<"$files" | sort -u)
+            fi
+          fi
+          sites=$(for name in $candidates; do
+            if [[ -f sites/$name/package.json ]]; then echo "$name"; fi
+          done | jq -Rnc '[inputs]')
+          echo "sites=$sites" >>"$GITHUB_OUTPUT"
+
+  publish:
+    needs: select
+    if: needs.select.outputs.sites != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # The role trusts only tokens whose subject names this environment, which deploys from main alone.
+    environment:
+      name: site
+      url: https://${{ matrix.site }}.masoncod.es/
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        site: ${{ fromJSON(needs.select.outputs.sites) }}
+    # One publish per site at a time; a queued one waits rather than cancelling the one mid-upload.
+    concurrency:
+      group: site-${{ matrix.site }}
+      cancel-in-progress: false
+    env:
+      SITE: ${{ matrix.site }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: mlg87/masoncodes-sites
+          ref: ${{ github.repository == 'mlg87/masoncodes-sites' && github.sha || 'main' }}
+
+      # Vite needs Node >= 22.12.
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+
+      - uses: pnpm/action-setup@v6
+        with:
+          cache: true
+
+      - run: pnpm install --frozen-lockfile
+
+      # The token lifts the releases/latest lookup off the runner IP's unauthenticated rate limit.
+      - run: pnpm --filter "@sites/$SITE" build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ env.DEPLOY_ROLE }}
+          aws-region: us-east-1
+
+      - run: infra/publish.sh "$SITE"
