@@ -1,0 +1,130 @@
+/* Sized in em from one font size, so a whole layout scales with the window. */
+.bar {
+  display: flex;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.9em 1.2em;
+  border-radius: 0.9em;
+  background: #000;
+  color: var(--panel-ink);
+  font-family: var(--body);
+  font-size: clamp(0.75rem, 1.9vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.35;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 8px 8px 0 rgb(0 0 0 / 0.25);
+}
+
+.grid {
+  display: flex;
+  align-items: stretch;
+  gap: 1em;
+}
+
+.column {
+  display: grid;
+  grid-template-columns: auto 4.5em auto;
+  align-items: center;
+  column-gap: 0.55em;
+}
+
+.column > :nth-child(3n + 1) {
+  justify-self: end;
+}
+
+.rule {
+  width: 2px;
+  background: var(--track);
+}
+
+.label,
+.muted {
+  color: var(--panel-muted);
+}
+
+.gauge {
+  width: 4.5em;
+}
+
+.value {
+  min-width: 2.4em;
+  text-align: right;
+}
+
+/* "RESETS" sits under "5H", and its time spans the gauge and value columns. */
+.wide {
+  grid-column: span 2;
+  text-align: right;
+}
+
+.capacity {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+}
+
+.rows {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  align-items: center;
+  column-gap: 0.6em;
+}
+
+.dash {
+  display: grid;
+  grid-template-columns: auto minmax(3em, 9em) auto auto;
+  align-items: center;
+  gap: 0.15em 0.7em;
+}
+
+.name {
+  color: var(--panel-ink);
+}
+
+.track {
+  position: relative;
+  display: block;
+  height: 0.75em;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--track);
+}
+
+.solid {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #8e8e96;
+}
+
+.dashes {
+  position: absolute;
+  top: 50%;
+  left: 0.3em;
+  height: 0.18em;
+  margin-top: -0.09em;
+  background: repeating-linear-gradient(90deg, #fff 0 0.4em, transparent 0.4em 0.7em);
+}
+
+/* A phone's sheet leaves about 260px: smaller type and shorter gauges keep every cell inside. */
+@media (max-width: 599px) {
+  .bar {
+    padding-inline: 0.8em;
+    font-size: 0.6875rem;
+  }
+
+  .column {
+    grid-template-columns: auto 2.5em auto;
+    column-gap: 0.4em;
+  }
+
+  .gauge {
+    width: 2.5em;
+  }
+
+  .dash {
+    grid-template-columns: auto minmax(2em, 9em) auto auto;
+  }
+}

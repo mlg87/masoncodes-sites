@@ -1,0 +1,83 @@
+/* Felt patches: the flat primaries of the app icon, chunky rounded type, stitched cards. The app's
+   own dark panels sit on top of them. */
+:root {
+  --tomato: #c22e16;
+  --sun: #ffc531;
+  --teal: #0b5f7f;
+  --sky: #2fb4dc;
+  --pink: #ff9dba;
+  --cream: #ffeeca;
+  --navy: #06263b;
+
+  /* The app's panels and gauges. */
+  --panel: #1c1c1f;
+  --panel-ink: #f5f5f7;
+  --panel-muted: #a5a5ad;
+  --track: #3c3c42;
+  --blue: #3b8cf0;
+  --amber: #fab219;
+  --red: #e54848;
+  --green: #72dc65;
+
+  --page-bg: #041a29;
+  --page-ink: var(--cream);
+
+  --display: "Baloo 2 Variable", ui-rounded, system-ui, sans-serif;
+  --body: "Nunito Sans Variable", system-ui, sans-serif;
+  --mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --h1-size: clamp(2.5rem, 7vw, 7rem);
+  --h1-weight: 800;
+  --h1-leading: 0.98;
+  --h2-size: clamp(2.25rem, 4.5vw, 4.5rem);
+  --h2-weight: 800;
+  --h2-leading: 1.02;
+  --body-size: clamp(1.0625rem, 1.2vw, 1.3rem);
+  --body-leading: 1.5;
+
+  /* The kit's header, footer, buttons, and copy pill. */
+  --header-bg: var(--tomato);
+  --header-ink: var(--cream);
+  --footer-bg: var(--navy);
+  --footer-ink: var(--cream);
+  --button-primary-bg: var(--sun);
+  --button-primary-ink: var(--navy);
+  --button-solid-bg: var(--navy);
+  --button-solid-ink: var(--cream);
+  --pill-bg: var(--navy);
+  --pill-ink: var(--cream);
+  --pill-shadow: 4px 4px 0 rgb(0 0 0 / 0.3);
+
+  --patch-radius: 28px;
+}
+
+/* Text color follows the block; each pair holds at least 4.5:1. */
+[data-block="tomato"] {
+  --block: var(--tomato);
+  --ink: var(--cream);
+}
+
+[data-block="cream"] {
+  --block: var(--cream);
+  --ink: var(--navy);
+}
+
+[data-block="teal"] {
+  --block: var(--teal);
+  --ink: var(--cream);
+}
+
+[data-block="pink"] {
+  --block: var(--pink);
+  --ink: var(--navy);
+}
+
+[data-block="sky"] {
+  --block: var(--sky);
+  --ink: var(--navy);
+}
+
+[data-block="navy"] {
+  --block: var(--navy);
+  --ink: var(--cream);
+}

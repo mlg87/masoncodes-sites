@@ -1,0 +1,93 @@
+.dropdown {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  justify-items: center;
+}
+
+@media (min-width: 900px) {
+  .dropdown {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4rem;
+  }
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.callouts {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.callout {
+  display: flex;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 18px;
+}
+
+.callout p {
+  max-width: 40ch;
+  margin: 0;
+}
+
+.callout[data-active] {
+  background: var(--cream);
+}
+
+.number,
+.marker {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--navy);
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--navy);
+  font-family: var(--display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.number {
+  background: var(--sun);
+}
+
+.figure {
+  position: relative;
+  width: min(540px, 100%);
+  margin: 0;
+}
+
+/* The screenshot has its own margin and shadow. */
+.shot {
+  width: 100%;
+  border-radius: var(--patch-radius);
+}
+
+.marker {
+  position: absolute;
+  translate: 0 -50%;
+}
+
+.marker[data-active] {
+  background: var(--sun);
+}
+
+/* Pinned: the whole screenshot fits in the window, so its width follows the window's height
+   (1208 × 1814). */
+:global(html[data-motion="pinned"]) .figure {
+  width: min(540px, calc(84svh * 1208 / 1814), 45vw);
+}
