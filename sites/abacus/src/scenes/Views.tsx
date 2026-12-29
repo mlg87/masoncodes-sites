@@ -29,7 +29,7 @@ function Graph() {
         <div key={column.map((bead) => bead.id).join()} className={styles.column}>
           {column.map((bead) => (
             <div key={bead.id} className={styles.card}>
-              <Glyph glyph={bead.glyph} /> <span className={styles.id}>{bead.id}</span>
+              <Glyph glyph={bead.glyph} /> <span className={styles.id}>{bead.id}</span>{" "}
               <span>{bead.title}</span>
             </div>
           ))}

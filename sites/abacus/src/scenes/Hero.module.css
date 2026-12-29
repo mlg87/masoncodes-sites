@@ -43,3 +43,11 @@
 .window {
   font-size: clamp(0.75rem, 1vw, 0.9rem);
 }
+
+/* The headline is a whole sentence in half the width; at the full --h1-size it pushes the lede and
+   the install button off a laptop's first screen (#20). */
+@media (min-width: 900px) {
+  .copy h1 {
+    font-size: clamp(2.5rem, 3.5vw, 3.75rem);
+  }
+}

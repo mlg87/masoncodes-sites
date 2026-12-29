@@ -53,9 +53,12 @@
   --ink: var(--ink-deep);
 }
 
+/* The dark sheet swaps the primary button too, or it disappears into the block (#11). */
 [data-block="ink"] {
   --block: var(--ink-deep);
   --ink: var(--paper);
+  --button-primary-bg: var(--paper);
+  --button-primary-ink: var(--ink-deep);
 }
 
 /* Secondary text inside a block: three quarters of its ink. */
