@@ -296,8 +296,8 @@ importers:
   sites/pr-reviewer:
     dependencies:
       '@fontsource-variable/bricolage-grotesque':
-        specifier: ^6.0.2
-        version: 6.0.2
+        specifier: ^6.0.1
+        version: 6.0.1
       '@fontsource-variable/figtree':
         specifier: ^6.0.0
         version: 6.0.0
@@ -465,8 +465,8 @@ packages:
   '@fontsource-variable/baloo-2@5.3.1':
     resolution: {integrity: sha512-Hb/tOhwssg0B8uYDTqnqHDcLrOukyTsCDQJMwroGfKg55OnelriNvXiokHxwuru9HELliwkSUPwLshjLY+EosQ==}
 
-  '@fontsource-variable/bricolage-grotesque@6.0.2':
-    resolution: {integrity: sha512-anH/jB2zlIkEzkBE07wU9T3EwfdQudh3GYjXM2DByU2auQXc/zYytE9rl4rl8hiA/tp060EgmiDY1SodbKJQDg==}
+  '@fontsource-variable/bricolage-grotesque@6.0.1':
+    resolution: {integrity: sha512-329Nr6FZzTYvsL07LhjmZIGAgT+ep3sDwHl1OAIyYPZ8HN7SAWDSIJili++NNrrNRYxFGKhnTHHq5lbvlOvYRA==}
 
   '@fontsource-variable/figtree@5.3.1':
     resolution: {integrity: sha512-TIXA8zIYPrUg5Vk3dNvKxRcQdUxx8rXs4UWPg6/YCb1C5WhxQjsVc9KUMRAtyjiD1+Q7MZi13/34AbGTJWkiLw==}
@@ -1320,7 +1320,7 @@ snapshots:
 
   '@fontsource-variable/baloo-2@5.3.1': {}
 
-  '@fontsource-variable/bricolage-grotesque@6.0.2': {}
+  '@fontsource-variable/bricolage-grotesque@6.0.1': {}
 
   '@fontsource-variable/figtree@5.3.1': {}
 
