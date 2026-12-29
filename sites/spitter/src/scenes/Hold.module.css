@@ -30,8 +30,9 @@
   gap: 1rem;
 }
 
+/* Inactive steps stay full ink: opacity dropped them below AA contrast on paper (#17). The
+   active step is marked by its border and state instead. */
 .steps li {
-  opacity: 0.45;
   padding-left: 1rem;
   border-left: 4px solid transparent;
   font-size: var(--body-size);
@@ -39,7 +40,6 @@
 }
 
 .steps li[data-active="true"] {
-  opacity: 1;
   border-left-color: var(--ink);
 }
 
