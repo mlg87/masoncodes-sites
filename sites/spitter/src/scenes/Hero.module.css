@@ -130,3 +130,20 @@
   font-size: 0.9375rem;
   margin: 0;
 }
+
+/* Pinned, the hero has one window of height and clips the rest, so the demo moves beside the copy
+   and the sheet's own padding replaces the hero's (#17). */
+@media (min-width: 900px) {
+  :global(html[data-motion="pinned"]) .hero {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: 3rem;
+    row-gap: 1.5rem;
+    min-height: 0;
+    padding: 1.5rem 0 0;
+  }
+
+  :global(html[data-motion="pinned"]) .install {
+    grid-column: 1 / -1;
+  }
+}

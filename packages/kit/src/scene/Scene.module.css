@@ -69,3 +69,9 @@
   height: auto;
   overflow: visible;
 }
+
+/* The overlap above needs the previous scene's spare last screen. An unpinned one has none, so
+   whatever follows it starts below it instead of hiding it (#17, #20). */
+:global(html[data-motion="pinned"]) .unpinned + .scene {
+  margin-top: 0;
+}

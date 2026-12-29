@@ -81,4 +81,10 @@
   .layout {
     grid-template-columns: 1fr;
   }
+
+  /* Beside the command, a phone leaves the description one word per line (#11). */
+  .recipes li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
 }
