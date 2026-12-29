@@ -11,7 +11,7 @@ CloudFront distribution, so a new site needs no new AWS resources and no new DNS
 | Stack `masoncodes-sites` ([`infra/stack.yml`](../infra/stack.yml)) | private bucket, distribution with the alias `*.masoncod.es`, router function, empty web ACL, CloudFront Free plan, role `masoncodes-sites-deploy` |
 | Certificate for `*.masoncod.es` | ACM, requested by [`infra/deploy.sh`](../infra/deploy.sh) |
 | DNS | Netlify zone `masoncod.es`: the `*` CNAME and ACM's validation CNAME |
-| GitHub OIDC provider | one per account, created by `deploy.sh` if missing |
+| GitHub OIDC provider | an account prerequisite that no stack owns; see [Account and access](#account-and-access) |
 | Error page | [`infra/shared/404.html`](../infra/shared/404.html) at the bucket root; it loads the requesting site's `/404.html` |
 
 A label with no files under its prefix, such as `nosuchsite.masoncod.es`, answers 404.
@@ -20,6 +20,36 @@ A label with no files under its prefix, such as `nosuchsite.masoncod.es`, answer
 
 The distribution is on the CloudFront Free plan: $0 a month, with no overage charges. An account holds three Free
 plans, one per distribution, which is why the sites share one. ACM certificates are free and DNS stays on Netlify.
+
+## Account and access
+
+The AWS account is `913666147211` (`masoncodes`), not the default profile's account. Reach it through IAM Identity
+Center as `masoncodes-ci`, in the `AdministratorAccess` permission set; don't use the root user. Role sessions last
+12 hours inside a 90-day sign-in session.
+
+Add the `unmark` profile and its `sso-session` to `~/.aws/config`:
+
+```ini
+[profile unmark]
+sso_session = unmark
+sso_account_id = 913666147211
+sso_role_name = AdministratorAccess
+region = us-east-1
+output = json
+
+[sso-session unmark]
+sso_start_url = https://d-906667c446.awsapps.com/start
+sso_region = us-east-1
+sso_registration_scopes = sso:account:access
+```
+
+The deploy role trusts GitHub's OIDC provider, which an account holds once, so it lives outside the stack. `deploy.sh`
+creates it when it is missing:
+
+```bash
+aws iam create-open-id-connect-provider --url https://token.actions.githubusercontent.com \
+  --client-id-list sts.amazonaws.com --profile unmark
+```
 
 ## Deploy
 
