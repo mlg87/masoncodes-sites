@@ -1,0 +1,63 @@
+/* Signal: the mark's blue on paper, a near-black ink, and the three review states the thread uses
+   (#23). Each pair below holds at least 4.5:1 for text. */
+:root {
+  --blue: #2358ff;
+  --paper: #f6f4ee;
+  --paper-2: #e9e6dd;
+  --night: #0e1116;
+  --night-2: #1c2129;
+  --approved: #30a46c;
+  --blocked: #e5484d;
+  --merged: #8e4ec6;
+
+  --page-bg: var(--paper);
+  --page-ink: var(--night);
+
+  --display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --body: "Figtree Variable", system-ui, sans-serif;
+  --mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --h1-size: clamp(2.5rem, 6.5vw, 6.5rem);
+  --h1-weight: 800;
+  --h1-leading: 0.98;
+  --h2-size: clamp(2.1rem, 4.2vw, 4.25rem);
+  --h2-weight: 800;
+  --h2-leading: 1.02;
+  --body-size: clamp(1.0625rem, 1.2vw, 1.3rem);
+  --body-leading: 1.5;
+
+  /* The kit's header, footer, buttons, and copy pill. */
+  --header-bg: var(--night);
+  --header-ink: var(--paper);
+  --footer-bg: var(--night);
+  --footer-ink: var(--paper);
+  --button-primary-bg: var(--paper);
+  --button-primary-ink: var(--night);
+  --button-solid-bg: var(--night);
+  --button-solid-ink: var(--paper);
+  --pill-bg: var(--night);
+  --pill-ink: var(--paper);
+  --pill-shadow: 0 0 0 1px var(--night-2);
+
+  --panel-radius: 14px;
+}
+
+[data-block="blue"] {
+  --block: var(--blue);
+  --ink: var(--paper);
+}
+
+[data-block="paper"] {
+  --block: var(--paper);
+  --ink: var(--night);
+}
+
+[data-block="night"] {
+  --block: var(--night);
+  --ink: var(--paper);
+}
+
+[data-block="approved"] {
+  --block: var(--approved);
+  --ink: var(--night);
+}

@@ -1,0 +1,53 @@
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.25rem, 3vh, 2.25rem);
+  text-align: center;
+}
+
+.title {
+  max-width: 17ch;
+  text-wrap: balance;
+}
+
+.lede {
+  max-width: 50ch;
+  margin: 0;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+  width: min(100%, 36rem);
+  margin: 0;
+  text-align: left;
+}
+
+.caption {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+.panel {
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--panel-radius);
+  background: #fff;
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.25);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.requirements {
+  margin: 0;
+  font-size: 1rem;
+}

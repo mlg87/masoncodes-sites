@@ -1,3 +1,5 @@
 packages:
   - "packages/*"
   - "sites/*"
+minimumReleaseAgeExclude:
+  - "@fontsource-variable/bricolage-grotesque@6.0.2"
