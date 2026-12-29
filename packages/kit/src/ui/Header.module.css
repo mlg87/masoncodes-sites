@@ -1,0 +1,59 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* The links wrap under the brand before anything is squeezed or pushes the page sideways. */
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.25rem clamp(1.25rem, 4vw, 3rem);
+  background: var(--header-bg);
+  color: var(--header-ink);
+  /* The focus ring takes the header's text color. */
+  --ink: var(--header-ink);
+}
+
+.brand {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand > span {
+  font-family: var(--display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.links {
+  display: flex;
+  margin-left: auto;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.links > a:not([class]) {
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.links > a:not([class]):hover {
+  text-decoration: underline;
+}
+
+/* Phones: tighter, so a short brand and its links still share a row; below that the links wrap. */
+@media (max-width: 419px) {
+  .header,
+  .links {
+    gap: 0.75rem;
+  }
+
+  .brand {
+    gap: 0.5rem;
+  }
+}

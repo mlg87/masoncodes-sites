@@ -1,0 +1,32 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 100%;
+  padding: 0.5rem 0.5rem 0.5rem 1.5rem;
+  border-radius: var(--pill-radius, 999px);
+  background: var(--pill-bg);
+  color: var(--pill-ink);
+  box-shadow: var(--pill-shadow, none);
+  /* The copy button's focus ring sits on the pill, so it takes the pill's text color. */
+  --ink: var(--pill-ink);
+}
+
+.command {
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 1rem;
+  white-space: pre;
+}
+
+.copy {
+  flex: none;
+  min-width: 6.5em;
+  padding: 0.6em 1.1em;
+  border: 0;
+  border-radius: var(--pill-radius, 999px);
+  background: var(--pill-ink);
+  color: var(--pill-bg);
+  font: 600 1rem var(--body);
+  cursor: pointer;
+}
