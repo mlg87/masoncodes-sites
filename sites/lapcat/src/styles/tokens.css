@@ -1,0 +1,64 @@
+/* Cream paper and near-black ink, sampled from the app icon and the README header. Mist and sand
+   step the paper for scene blocks. The one warm signal color marks recording and nothing else
+   (#11). */
+:root {
+  --paper: #fdeedd;
+  --sand: #fbe0c3;
+  --mist: #dfe9e2;
+  --ink-deep: #0b150d;
+  --signal: #ff6b3d;
+
+  --display: "Nunito Variable", ui-rounded, system-ui, sans-serif;
+  --body: "Nunito Variable", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  --h1-size: clamp(3.5rem, 11vw, 9rem);
+  --h1-weight: 900;
+  --h1-leading: 0.9;
+  --h2-size: clamp(2.25rem, 4.5vw, 4.25rem);
+  --h2-weight: 900;
+  --h2-leading: 1.02;
+  --body-size: clamp(1.0625rem, 1.2vw, 1.25rem);
+  --body-leading: 1.5;
+
+  /* The kit's header, footer, buttons, and copy pill. */
+  --header-bg: var(--paper);
+  --header-ink: var(--ink-deep);
+  --footer-bg: var(--ink-deep);
+  --footer-ink: var(--paper);
+  --button-primary-bg: var(--ink-deep);
+  --button-primary-ink: var(--paper);
+  --button-solid-bg: var(--paper);
+  --button-solid-ink: var(--ink-deep);
+  --pill-bg: var(--ink-deep);
+  --pill-ink: var(--paper);
+  --pill-shadow: none;
+
+  --patch-radius: 20px;
+}
+
+/* Text color follows the block; each pair holds at least 4.5:1. */
+[data-block="paper"] {
+  --block: var(--paper);
+  --ink: var(--ink-deep);
+}
+
+[data-block="mist"] {
+  --block: var(--mist);
+  --ink: var(--ink-deep);
+}
+
+[data-block="sand"] {
+  --block: var(--sand);
+  --ink: var(--ink-deep);
+}
+
+[data-block="ink"] {
+  --block: var(--ink-deep);
+  --ink: var(--paper);
+}
+
+/* Secondary text inside a block: three quarters of its ink. */
+.muted {
+  color: color-mix(in srgb, currentColor 75%, transparent);
+}
