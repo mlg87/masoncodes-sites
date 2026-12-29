@@ -1,0 +1,56 @@
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  height: 2rem;
+  padding: 0 1rem;
+  border-radius: 8px;
+  background: var(--ink-deep);
+  color: var(--paper);
+  font: 700 0.875rem / 1 var(--body);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--signal);
+}
+
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.glyph {
+  display: inline-block;
+  width: 1.5rem;
+  height: 1.15rem;
+  background: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+}
+
+.glyph[data-recording] {
+  color: var(--signal);
+}
+
+/* The sound arcs pulse while recording; a reduced-motion reader sees the still glyph. */
+@media (prefers-reduced-motion: no-preference) {
+  .glyph[data-recording] {
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(1.12);
+  }
+}
