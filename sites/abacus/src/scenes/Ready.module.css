@@ -1,0 +1,45 @@
+.ready {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+  max-width: 76rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 900px) {
+  .ready {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+    gap: 3rem;
+  }
+}
+
+.copy p {
+  max-width: 46ch;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 700;
+}
+
+.visual {
+  min-width: 0;
+}
+
+.row {
+  white-space: pre;
+}
+
+.id {
+  color: var(--screen-id);
+}
+
+.cause {
+  color: var(--screen-muted);
+}
