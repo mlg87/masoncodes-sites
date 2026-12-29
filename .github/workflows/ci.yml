@@ -17,7 +17,7 @@ concurrency:
 jobs:
   ci:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
 
@@ -41,3 +41,13 @@ jobs:
       - run: pnpm build
         env:
           GITHUB_TOKEN: ${{ github.token }}
+
+      # The Lighthouse gate, on each site's built pages. Reduced motion, so every scene is in the
+      # static layout and all content is on screen for the audit.
+      - name: Lighthouse
+        run: |
+          for site in sites/*; do
+            echo "::group::$site"
+            (cd "$site" && pnpm dlx @lhci/cli@0.16.1 autorun --config=../../lighthouserc.json)
+            echo "::endgroup::"
+          done
